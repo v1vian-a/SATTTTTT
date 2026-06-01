@@ -1,11 +1,16 @@
 export default async function handler(req, res) {
-  const query = req.query.q;
+  const API_KEY = "84231f19553a55413a691026f448729557e3ead5d58d9c90f734928d9ba41139";
+
+  const search = req.query.search || "Marvel";
+  const genre = req.query.genre || "";
 
   try {
+    const query = `${search} ${genre}`;
+
     const response = await fetch(
-      `https://serpapi.com/search.json?engine=google_images&q=${encodeURIComponent(
+      `https://serpapi.com/search?engine=google&q=${encodeURIComponent(
         query
-      )}&api_key=${process.env.SERPAPI_KEY}`
+      )}&gl=us&hl=en&api_key=${API_KEY}`
     );
 
     const data = await response.json();
@@ -13,7 +18,7 @@ export default async function handler(req, res) {
     res.status(200).json(data);
   } catch (error) {
     res.status(500).json({
-      error: "Failed to fetch images",
+      error: "Failed",
     });
   }
 }
